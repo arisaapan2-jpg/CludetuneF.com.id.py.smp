@@ -1,0 +1,136 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>cludenateF - AI Pintar Semua Bidang</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Halaman Login/Registrasi -->
+    <div id="auth-page" class="page active">
+        <div class="auth-container">
+            <h1 class="logo">cludenate<span>F</span></h1>
+            <div class="auth-tabs">
+                <button id="login-tab" class="tab active">Login</button>
+                <button id="register-tab" class="tab">Daftar</button>
+            </div>
+
+            <!-- Form Login -->
+            <form id="login-form" class="auth-form active">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="login-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="login-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Masuk</button>
+            </form>
+
+            <!-- Form Registrasi -->
+            <form id="register-form" class="auth-form">
+                <div class="input-group">
+                    <label>Username</label>
+                    <input type="text" id="reg-username" required>
+                </div>
+                <div class="input-group">
+                    <label>Password</label>
+                    <input type="password" id="reg-password" required>
+                </div>
+                <button type="submit" class="btn-primary">Buat Akun</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- Halaman Chat Utama -->
+    <div id="chat-page" class="page">
+        <!-- Header -->
+        <header class="chat-header">
+            <button id="menu-btn" class="menu-btn"><i class="fas fa-bars"></i></button>
+            <h2>cludenateF</h2>
+            <button id="logout-btn" class="btn-secondary">Logout</button>
+        </header>
+
+        <!-- Sidebar Menu -->
+        <div id="sidebar" class="sidebar">
+            <div class="sidebar-header">
+                <h3>Menu</h3>
+                <button id="close-menu" class="close-btn"><i class="fas fa-times"></i></button>
+            </div>
+            <div class="menu-items">
+                <h4>Penyimpanan Obrolan</h4>
+                <button class="storage-btn">📚 Pelajaran</button>
+                <button class="storage-btn">💻 Coding</button>
+                <button class="storage-btn">🤝 Umum</button>
+                
+                <h4>Pengaturan</h4>
+                <button id="apk-btn" class="menu-btn-item">📥 Download APK</button>
+                <button id="owner-tools-btn" class="menu-btn-item">⚙️ Owner Tools</button>
+                <p id="user-display"></p>
+            </div>
+        </div>
+
+        <!-- Chat Area -->
+        <div class="chat-container">
+            <div id="chat-history" class="chat-history"></div>
+            <div class="chat-input-area">
+                <input type="text" id="chat-input" placeholder="Ketik pesan... atau ketik /apk, /ownertolls">
+                <div class="input-actions">
+                    <label for="file-upload" class="file-btn"><i class="fas fa-paperclip"></i></label>
+                    <input type="file" id="file-upload" hidden multiple>
+                    <button id="send-btn" class="btn-primary"><i class="fas fa-paper-plane"></i></button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Owner Tools -->
+        <div id="owner-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-owner-modal" class="close-modal"><i class="fas fa-times"></i></button>
+                <h3>⚙️ Owner Tools</h3>
+                <div class="owner-options">
+                    <button id="view-history-btn">📋 Lihat Riwayat Pengguna</button>
+                    <div class="input-group">
+                        <label>Kick Akun Sementara</label>
+                        <input type="text" id="kick-username" placeholder="Username">
+                        <input type="text" id="kick-password" placeholder="Password pengguna">
+                        <button id="kick-btn" class="btn-warning">Kick</button>
+                    </div>
+                    <div class="input-group">
+                        <label>Kick Permanen</label>
+                        <input type="text" id="kickperm-username" placeholder="Username">
+                        <input type="text" id="kickperm-password" placeholder="Password pengguna">
+                        <button id="kickperm-btn" class="btn-danger">Kick Permanen</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Modal Download APK -->
+        <div id="apk-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-apk-modal" class="close-modal"><i class="fas fa-times"></i></button>
+                <h3>📥 Download cludenateF APK</h3>
+                <p>File akan diunduh sebagai ZIP (bisa diinstal sebagai PWA)</p>
+                <a href="download/cludenateF-apk.zip" download class="btn-primary">Download Sekarang</a>
+            </div>
+        </div>
+
+        <!-- Modal Riwayat Pengguna -->
+        <div id="history-modal" class="modal">
+            <div class="modal-content">
+                <button id="close-history-modal" class="close-modal"><i class="fas fa-times"></i></button>
+                <h3>📋 Riwayat Pengguna</h3>
+                <div id="user-history-list" class="history-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/auth.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/ownerTools.js"></script>
+</body>
+</html>
